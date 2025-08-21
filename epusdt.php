@@ -6,6 +6,12 @@ function epusdt_config()
 		"FriendlyName" => array("Type" => "System", "Value" => "EPUSDT"),
 		"api" => array("FriendlyName" => "API域名", "Type" => "text"),
 		"token" => array("FriendlyName" => "Token", "Type" => "text"),
+		"trade_type" => [ // 新增
+            "FriendlyName" => "网络 (trade_type)",
+            "Type" => "text",
+            "Size" => "25",
+            "Description" => "例如：usdt.trc20 / usdt.erc20 / usdt.bep20"
+        ],
 	];
 }
 
@@ -28,6 +34,7 @@ function epusdt_link($params)
 		'amount' => $amount,
 		'notify_url' => $systemurl . '/modules/gateways/callback/epusdt.php',
 		'redirect_url' => $systemurl . '/viewinvoice.php?id=' . $invoiceid,
+		'trade_type'   => $params['trade_type'] ?: 'usdt.trc20', // 默认TRC20，支持切换
 	];
 	$data['signature'] = epusdt_sign($data, $gatewayToken);
 
