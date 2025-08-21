@@ -4,4 +4,4 @@
 
 ## 赞助
 
-- USDT TRC20 地址 `TNU2wK4yieGCWUxezgpZhwMHmLnRnXRtmu`
+- USDT usdt bep20地址 0xa608708fdc6279a2433fd4b82f0b72b8cbe97ed5
